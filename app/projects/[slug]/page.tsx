@@ -13,6 +13,8 @@ import AgentDeckNotes, { AgentDeckUnderTheHood } from "@/components/AgentDeckNot
 import EvalkitNotes from "@/components/EvalkitNotes";
 import RagNotes from "@/components/RagNotes";
 import { projects, profile } from "@/lib/data";
+import ErpCopilotDemo from "@/components/ErpCopilotDemo";
+import ErpCopilotNotes from "@/components/ErpCopilotNotes";
 
 /**
  * Case studies that go beyond the template: `hero` replaces the animated card at the top,
@@ -20,6 +22,7 @@ import { projects, profile } from "@/lib/data";
  */
 type Part = React.ComponentType;
 const CUSTOM: Record<string, { hero?: Part; notes?: Part; depth?: Part }> = {
+  "erp-copilot": { hero: ErpCopilotDemo, notes: ErpCopilotNotes },
   aloi: { hero: AloiReplay, notes: AloiNotes, depth: AloiUnderTheHood },
   agentdeck: { hero: AgentDeckDemo, notes: AgentDeckNotes, depth: AgentDeckUnderTheHood },
   "llm-eval-harness": { notes: EvalkitNotes },
