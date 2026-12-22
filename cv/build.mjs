@@ -1,6 +1,7 @@
 // Prints the CV with headless Edge or Chrome, in English and French:
 //   cv/cv.html    -> public/CV_Hicham_Alaoui.pdf     (preview: cv/cv-preview.png)
 //   cv/cv.fr.html -> public/CV_Hicham_Alaoui_FR.pdf  (preview: cv/cv-preview.fr.png)
+//   plus plain black-on-white versions of both: public/CV_Hicham_Alaoui_Plain.pdf, public/CV_Hicham_Alaoui_FR_Plain.pdf
 // Each PDF is written only when it passes every check; otherwise the published file is left untouched. The checks:
 //   - the PDF is exactly one A4 page (nothing overflows),
 //   - every font loads from cv/fonts and the PDF embeds Inter, Space Grotesk and IBM Plex Mono and nothing else
@@ -20,14 +21,17 @@ import { parseArgs } from "node:util";
 import { inflateSync } from "node:zlib";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const { values: args } = parseArgs({ options: { in: { type: "string" }, out: { type: "string" }, png: { type: "string" } } });
+const { values: args } = parseArgs({ options: { in: { type: "string" }, out: { type: "string" }, png: { type: "string" }, variant: { type: "string" } } });
 if (args.in && !(args.out && args.png)) throw new Error("--in needs --out and --png");
 const documents = args.in
-  ? [{ in: resolve(args.in), out: resolve(args.out), png: resolve(args.png) }]
+  ? [{ in: resolve(args.in), out: resolve(args.out), png: resolve(args.png), variant: args.variant }]
   : [
       { in: "cv.html", out: "../public/CV_Hicham_Alaoui.pdf", png: "cv-preview.png" },
       { in: "cv.fr.html", out: "../public/CV_Hicham_Alaoui_FR.pdf", png: "cv-preview.fr.png" },
-    ].map((cv) => ({ in: resolve(here, cv.in), out: resolve(here, cv.out), png: resolve(here, cv.png) }));
+      // the plain, black-on-white versions: same pages with class "plain" on <html> (see cv.css)
+      { in: "cv.html", out: "../public/CV_Hicham_Alaoui_Plain.pdf", png: "cv-preview.plain.png", variant: "plain" },
+      { in: "cv.fr.html", out: "../public/CV_Hicham_Alaoui_FR_Plain.pdf", png: "cv-preview.fr.plain.png", variant: "plain" },
+    ].map((cv) => ({ ...cv, in: resolve(here, cv.in), out: resolve(here, cv.out), png: resolve(here, cv.png) }));
 const browserPath = [
   process.env.BROWSER,
   "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
@@ -110,6 +114,7 @@ async function build(cv, page) {
   const loaded = next("Page.loadEventFired");
   await page("Page.navigate", { url: pathToFileURL(cv.in).href });
   await loaded;
+  if (cv.variant) await page("Runtime.evaluate", { expression: `document.documentElement.classList.add(${JSON.stringify(cv.variant)})` });
 
   // ---- checks on the rendered page
   const { result } = await page("Runtime.evaluate", {
