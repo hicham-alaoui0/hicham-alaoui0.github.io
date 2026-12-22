@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
+/** Counts up when scrolled into view. The real number is in the HTML, for search engines and visitors without JS. */
 export default function CountUp({
   value,
   suffix = "",
@@ -14,12 +15,14 @@ export default function CountUp({
   duration?: number;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [display, setDisplay] = useState("0");
+  const [display, setDisplay] = useState(value.toFixed(decimals));
   const started = useRef(false);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || started.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (el.getBoundingClientRect().top > window.innerHeight) setDisplay((0).toFixed(decimals));
     const obs = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting && !started.current) {

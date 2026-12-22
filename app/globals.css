@@ -118,6 +118,15 @@ body {
   letter-spacing: -0.015em;
 }
 
+/* Project rows on the home page */
+.t-row {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.3vw, 2.125rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
 .t-feature {
   font-family: var(--font-display);
   font-size: 1.375rem;
@@ -265,7 +274,7 @@ body {
   border-radius: var(--radius-md);
 }
 
-/* Project card — lifts on hover */
+/* Related case-study card — lifts on hover */
 .card-project {
   background: #ffffff;
   border: 1px solid var(--color-line);
@@ -451,6 +460,40 @@ body {
   .hero-progress { animation: none; }
   .hero-pause { display: none; }
 }
+
+/* Small drawings: crop to the telling part and enlarge the labels (set per drawing in viz.tsx).
+   Goes by the drawing's own width, so it covers phones and the narrow column on tablets. */
+.viz-frame {
+  container-type: inline-size;
+  overflow: hidden;
+}
+@container (max-width: 440px) {
+  .viz-svg {
+    width: calc(560 / var(--w) * 100%);
+    margin-left: calc(var(--x) / var(--w) * -100%);
+  }
+  .viz-text { font-size: var(--text); }
+  .viz-note { display: none; }
+}
+
+/* Project rows: the visual grows from its top-right corner into place as the row scrolls in.
+   Pure CSS; browsers without scroll-driven animations simply show it full size. */
+@keyframes grow-in { from { transform: scale(0.72); } to { transform: none; } }
+@supports (animation-timeline: view()) {
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .grow-in {
+      transform-origin: top right;
+      animation: grow-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 36%;
+    }
+  }
+}
+
+/* Search dialog (components/CommandPalette.tsx) */
+.palette { animation: palette 0.16s ease-out both; }
+@keyframes palette { from { opacity: 0; transform: translateY(-6px) scale(0.985); } }
+@media (prefers-reduced-motion: reduce) { .palette { animation: none; } }
 
 /* Hold every animation until the card scrolls into view */
 .viz[data-inview="false"] * {

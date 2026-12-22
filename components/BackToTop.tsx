@@ -16,7 +16,7 @@ export default function BackToTop() {
   return (
     <button
       aria-label="Back to top"
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      onClick={() => window.scrollTo({ top: 0 })}
       className="fixed bottom-6 right-6 z-40 rounded-pill border border-white/30 bg-near px-5 py-2.5 text-sm text-white transition-colors hover:bg-black"
     >
       ↑ Top

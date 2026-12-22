@@ -6,7 +6,9 @@ const title = "Hicham Alaoui — AI Engineer · LLM Systems for Finance";
 const description =
   "AI Engineer building LLM agents, retrieval (RAG), and evaluation systems for finance — on top of production ML and quant-risk modeling.";
 
-// Social preview image is generated at build time by app/opengraph-image.tsx
+// Social preview image, drawn at build time by app/og.png/route.tsx
+const images = [{ url: "/og.png", width: 1200, height: 630, alt: title }];
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
@@ -32,11 +34,13 @@ export const metadata: Metadata = {
     siteName: "Hicham Alaoui — Portfolio",
     type: "website",
     locale: "en_US",
+    images,
   },
   twitter: {
     card: "summary_large_image",
     title,
     description: "LLM agents, RAG, and evals for finance — built on production ML.",
+    images,
   },
   robots: { index: true, follow: true },
 };
@@ -46,7 +50,7 @@ const jsonLd = {
   "@type": "Person",
   name: profile.name,
   jobTitle: "AI Engineer",
-  worksFor: { "@type": "Organization", name: "Société Générale ATS" },
+  worksFor: { "@type": "Organization", name: "Société Générale CIB" },
   email: `mailto:${profile.email}`,
   url: site.url,
   address: { "@type": "PostalAddress", addressCountry: "MA" },

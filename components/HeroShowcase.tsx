@@ -98,8 +98,10 @@ export default function HeroShowcase({ projects }: { projects: Project[] }) {
               </p>
 
               {/* the visual is mounted only while its slide is showing, so its entry animation replays each time */}
-              <div className="mt-6 aspect-[560/200] w-full">
-                {(on || i === leaving) && p.viz && <Viz kind={p.viz} />}
+              <div className="@container mt-6">
+                <div className="aspect-[560/200] w-full @max-[440px]:aspect-[372/200]">
+                  {(on || i === leaving) && p.viz && <Viz kind={p.viz} />}
+                </div>
               </div>
 
               <div className="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">

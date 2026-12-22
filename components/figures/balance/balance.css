@@ -1,0 +1,196 @@
+/* The balance figure (components/figures/balance). Scoped to .bal-wrap and .bal. */
+
+.bal-wrap {
+  --anatomy-mono: var(--font-mono);
+  /* version A is blue, version B is coral, everywhere: coins, letters, rack tokens, counter, narration */
+  --bal-a: #1554c0;
+  --bal-a-top: #dfe8ff;
+  --bal-a-side: #c9d8fb;
+  --bal-a-dark: #b3c8f4;
+  --bal-b: #ff7759;
+  --bal-b-ink: #c2412b;
+  --bal-b-top: #ffe6df;
+  --bal-b-side: #ffd2c6;
+  --bal-b-dark: #fbbcab;
+}
+
+/* match the site's cards: soft corners, the site's hairline */
+.bal-wrap .iso-figure {
+  margin: 0;
+}
+
+.bal-wrap .iso-plate {
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+
+.bal-wrap .iso-legend {
+  font-size: 13.5px;
+}
+
+.bal {
+  border-radius: 6px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.bal:focus-visible {
+  outline: 1px solid var(--anatomy-muted);
+  outline-offset: 6px;
+}
+
+.bal .iso-svg {
+  overflow: visible;
+}
+
+/* question tokens in the rack */
+.bal-token {
+  fill: var(--anatomy-dot);
+  stroke: none;
+  transition: opacity 180ms var(--anatomy-ease);
+}
+
+.bal-token[data-state="neutral"] {
+  opacity: 0.5;
+}
+
+.bal-token[data-state="right"] {
+  opacity: 0.85;
+}
+
+.bal-token[data-state="wrong"] {
+  opacity: 0.22;
+}
+
+.bal-token[data-state="a"] {
+  fill: var(--bal-a);
+  opacity: 1;
+}
+
+.bal-token[data-state="b"] {
+  fill: var(--bal-b);
+  opacity: 1;
+}
+
+.bal-token[data-state="out"] {
+  opacity: 0;
+}
+
+.bal-token[data-state="none"] {
+  opacity: 0.08;
+}
+
+/* the counter's windows: a floor set back from the face, and the lit top wall of the recess */
+.bal-window {
+  fill: var(--anatomy-shade-3);
+  stroke: var(--anatomy-faint);
+  stroke-width: var(--anatomy-weight);
+}
+
+.bal-window-wall {
+  fill: var(--anatomy-shade-0);
+  stroke: none;
+}
+
+.bal-digits {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.iso-face-text.bal-a {
+  fill: var(--bal-a);
+}
+
+.iso-face-text.bal-b {
+  fill: var(--bal-b-ink);
+}
+
+.bal-letter {
+  font-weight: 700;
+}
+
+.bal-wrap .iso-face-text[data-tone="hi"] {
+  font-weight: 600;
+}
+
+/* coins take their version's colour */
+.bal-coin.bal-a .iso-top,
+.bal-flying[data-side="a"] .iso-top {
+  fill: var(--bal-a-top);
+}
+.bal-coin.bal-a .iso-shade,
+.bal-flying[data-side="a"] .iso-shade {
+  fill: var(--bal-a-side);
+}
+.bal-coin.bal-a .iso-shade[data-shade="0"],
+.bal-flying[data-side="a"] .iso-shade[data-shade="0"] {
+  fill: var(--bal-a-dark);
+}
+.bal-coin.bal-a .iso-line,
+.bal-flying[data-side="a"] .iso-line {
+  stroke: var(--bal-a);
+}
+
+.bal-coin.bal-b .iso-top,
+.bal-flying[data-side="b"] .iso-top {
+  fill: var(--bal-b-top);
+}
+.bal-coin.bal-b .iso-shade,
+.bal-flying[data-side="b"] .iso-shade {
+  fill: var(--bal-b-side);
+}
+.bal-coin.bal-b .iso-shade[data-shade="0"],
+.bal-flying[data-side="b"] .iso-shade[data-shade="0"] {
+  fill: var(--bal-b-dark);
+}
+.bal-coin.bal-b .iso-line,
+.bal-flying[data-side="b"] .iso-line {
+  stroke: var(--bal-b-ink);
+}
+
+/* past p = 0.05 on the scale */
+.bal-zone {
+  fill: var(--anatomy-shade-0);
+  stroke: none;
+}
+
+.bal-knob {
+  stroke-width: 1.1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bal * {
+    transition: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .bal {
+    overflow: hidden;
+  }
+
+  .iso-plate .bal .iso-svg {
+    width: 116%;
+    margin: -4% -8% -3%;
+  }
+}
+
+/* narration colours (shared panel styles: components/figures/story.css) */
+.fig-chip.bal-a {
+  background: var(--bal-a);
+}
+
+.fig-chip.bal-b {
+  background: var(--bal-b);
+}
+
+.fig-steps b.bal-a {
+  color: var(--bal-a);
+}
+
+.fig-steps b.bal-b {
+  color: var(--bal-b-ink);
+}

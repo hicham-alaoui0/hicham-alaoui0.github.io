@@ -39,68 +39,71 @@ export default function TailChart() {
   const mono = "IBM Plex Mono, ui-monospace, monospace";
 
   return (
-    <svg
-      viewBox={`0 0 ${W} ${H}`}
-      className="h-auto w-full"
-      role="img"
-      aria-label="Illustration: a fat-tailed distribution of trade sizes. A static limit sits inside the bulk of normal trades; the EVT limit is fitted on the tail."
-    >
-      {/* baseline */}
-      <line x1={padX} x2={W - padX} y1={base} y2={base} stroke="rgba(255,255,255,0.2)" />
+    <div className="viz-frame">
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        className="viz-svg h-auto w-full"
+        style={{ "--x": 0, "--w": W, "--text": "14px" } as React.CSSProperties}
+        role="img"
+        aria-label="Illustration: a fat-tailed distribution of trade sizes. A static limit sits inside the bulk of normal trades; the EVT limit is fitted on the tail."
+      >
+        {/* baseline */}
+        <line x1={padX} x2={W - padX} y1={base} y2={base} stroke="rgba(255,255,255,0.2)" />
 
-      {/* tail region wash */}
-      <rect
-        x={xOf(threshold)}
-        y={top - 6}
-        width={W - padX - xOf(threshold)}
-        height={base - top + 6}
-        fill="rgba(255,119,89,0.07)"
-      />
-
-      {/* bars */}
-      {bars.map((b) => (
+        {/* tail region wash */}
         <rect
-          key={b.i}
-          className="bar-grow"
-          style={{ animationDelay: `${0.3 + b.i * 0.012}s` }}
-          x={b.x}
-          y={b.y}
-          width={barW}
-          height={b.h}
-          rx={1}
-          fill={b.inTail ? "#ff7759" : "rgba(255,255,255,0.22)"}
+          x={xOf(threshold)}
+          y={top - 6}
+          width={W - padX - xOf(threshold)}
+          height={base - top + 6}
+          fill="rgba(255,119,89,0.07)"
         />
-      ))}
 
-      {/* GPD fit over the tail */}
-      <path d={curve} fill="none" stroke="#ffad9b" strokeWidth={1.5} strokeDasharray="3 3" />
+        {/* bars */}
+        {bars.map((b) => (
+          <rect
+            key={b.i}
+            className="bar-grow"
+            style={{ animationDelay: `${0.3 + b.i * 0.012}s` }}
+            x={b.x}
+            y={b.y}
+            width={barW}
+            height={b.h}
+            rx={1}
+            fill={b.inTail ? "#ff7759" : "rgba(255,255,255,0.22)"}
+          />
+        ))}
 
-      {/* static limit */}
-      <line
-        x1={xOf(staticLimit)}
-        x2={xOf(staticLimit)}
-        y1={top - 8}
-        y2={base}
-        stroke="rgba(255,255,255,0.45)"
-        strokeDasharray="4 4"
-      />
-      <text x={xOf(staticLimit) - 6} y={top - 14} textAnchor="end" fontFamily={mono} fontSize={10} fill="rgba(255,255,255,0.55)">
-        STATIC LIMIT · noisy
-      </text>
+        {/* GPD fit over the tail */}
+        <path d={curve} fill="none" stroke="#ffad9b" strokeWidth={1.5} strokeDasharray="3 3" />
 
-      {/* EVT limit */}
-      <line x1={xOf(evtLimit)} x2={xOf(evtLimit)} y1={top - 8} y2={base} stroke="#ff7759" strokeWidth={1.5} />
-      <text x={xOf(evtLimit) - 40} y={top - 14} textAnchor="start" fontFamily={mono} fontSize={10} fill="#ff7759">
-        EVT LIMIT
-      </text>
+        {/* static limit */}
+        <line
+          x1={xOf(staticLimit)}
+          x2={xOf(staticLimit)}
+          y1={top - 8}
+          y2={base}
+          stroke="rgba(255,255,255,0.45)"
+          strokeDasharray="4 4"
+        />
+        <text className="viz-text" x={xOf(staticLimit) - 6} y={top - 14} textAnchor="end" fontFamily={mono} fontSize={10} fill="rgba(255,255,255,0.55)">
+          STATIC LIMIT · noisy
+        </text>
 
-      {/* threshold u */}
-      <text x={xOf(threshold) + 4} y={base + 16} fontFamily={mono} fontSize={10} fill="rgba(255,255,255,0.5)">
-        u — tail fitted with GPD →
-      </text>
-      <text x={padX} y={base + 16} fontFamily={mono} fontSize={10} fill="rgba(255,255,255,0.35)">
-        trade size
-      </text>
-    </svg>
+        {/* EVT limit */}
+        <line x1={xOf(evtLimit)} x2={xOf(evtLimit)} y1={top - 8} y2={base} stroke="#ff7759" strokeWidth={1.5} />
+        <text className="viz-text" x={xOf(evtLimit) - 40} y={top - 14} textAnchor="start" fontFamily={mono} fontSize={10} fill="#ff7759">
+          EVT LIMIT
+        </text>
+
+        {/* threshold u */}
+        <text className="viz-text" x={xOf(threshold) + 4} y={base + 16} fontFamily={mono} fontSize={10} fill="rgba(255,255,255,0.5)">
+          u — tail fitted with GPD →
+        </text>
+        <text className="viz-text" x={padX} y={base + 16} fontFamily={mono} fontSize={10} fill="rgba(255,255,255,0.35)">
+          trade size
+        </text>
+      </svg>
+    </div>
   );
 }

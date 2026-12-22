@@ -4,62 +4,51 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { projects, profile } from "@/lib/data";
 
-type Cmd = {
-  label: string;
-  hint: string;
-  action: () => void;
-};
+type Cmd = { group: string; label: string; hint?: string; href: string };
 
+const COMMANDS: Cmd[] = [
+  { group: "Sections", label: "Home", href: "/" },
+  { group: "Sections", label: "Work", href: "/#projects" },
+  { group: "Sections", label: "Experience", href: "/#experience" },
+  { group: "Sections", label: "Capabilities", href: "/#skills" },
+  { group: "Sections", label: "Services", href: "/#services" },
+  { group: "Sections", label: "Contact", href: "/#contact" },
+  ...projects
+    .filter((p) => p.slug)
+    .map((p) => ({ group: "Case studies", label: p.title, hint: p.category, href: `/projects/${p.slug}/` })),
+  { group: "Links", label: "Download CV", hint: "PDF", href: profile.cv },
+  { group: "Links", label: "GitHub", href: profile.github },
+  { group: "Links", label: "LinkedIn", href: profile.linkedin },
+  { group: "Links", label: "Email Hicham", href: `mailto:${profile.email}` },
+];
+
+/** Search dialog (Ctrl/Cmd + K). A combobox that owns a grouped listbox; focus stays in the input. */
 export default function CommandPalette() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
-  const go = useCallback(
-    (href: string) => {
+  const run = useCallback(
+    ({ href }: Cmd) => {
       setOpen(false);
-      if (href.startsWith("http") || href.startsWith("mailto")) {
-        window.open(href, href.startsWith("mailto") ? "_self" : "_blank");
-      } else {
-        router.push(href);
-      }
+      if (href.startsWith("mailto:")) window.open(href, "_self");
+      else if (href.startsWith("http") || href.endsWith(".pdf")) window.open(href, "_blank", "noopener");
+      else router.push(href);
     },
     [router]
   );
 
-  const commands: Cmd[] = useMemo(
-    () => [
-      { label: "Home", hint: "section", action: () => go("/") },
-      { label: "Experience", hint: "section", action: () => go("/#experience") },
-      { label: "Projects", hint: "section", action: () => go("/#projects") },
-      { label: "Capabilities", hint: "section", action: () => go("/#skills") },
-      { label: "Services", hint: "section", action: () => go("/#services") },
-      { label: "Contact", hint: "section", action: () => go("/#contact") },
-      ...projects
-        .filter((p) => p.slug)
-        .map((p) => ({
-          label: `Case study — ${p.title}`,
-          hint: p.category,
-          action: () => go(`/projects/${p.slug}/`),
-        })),
-      { label: "Download CV", hint: "file", action: () => go(profile.cv) },
-      { label: "GitHub", hint: "link", action: () => go(profile.github) },
-      { label: "LinkedIn", hint: "link", action: () => go(profile.linkedin) },
-      { label: "Email Hicham", hint: "link", action: () => go(`mailto:${profile.email}`) },
-    ],
-    [go]
-  );
-
+  // every word typed has to appear somewhere in the entry
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return commands;
-    return commands.filter(
-      (c) =>
-        c.label.toLowerCase().includes(q) || c.hint.toLowerCase().includes(q)
-    );
-  }, [query, commands]);
+    const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+    return COMMANDS.filter((c) => {
+      const text = `${c.group} ${c.label} ${c.hint ?? ""}`.toLowerCase();
+      return words.every((w) => text.includes(w));
+    });
+  }, [query]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -78,17 +67,28 @@ export default function CommandPalette() {
     };
   }, []);
 
+  // while open: focus the input and hold the page still; on close, hand focus back
   useEffect(() => {
-    if (open) {
-      setQuery("");
-      setIndex(0);
-      setTimeout(() => inputRef.current?.focus(), 30);
-    }
+    if (!open) return;
+    const before = document.activeElement as HTMLElement | null;
+    const overflow = document.documentElement.style.overflow;
+    setQuery("");
+    setIndex(0);
+    inputRef.current?.focus();
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.documentElement.style.overflow = overflow;
+      before?.focus({ preventScroll: true });
+    };
   }, [open]);
 
-  useEffect(() => setIndex(0), [query]);
+  useEffect(() => {
+    listRef.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" });
+  }, [index, query]);
 
   if (!open) return null;
+
+  const groups = [...new Set(filtered.map((c) => c.group))];
 
   return (
     <div
@@ -96,15 +96,29 @@ export default function CommandPalette() {
       onClick={() => setOpen(false)}
     >
       <div
-        className="w-full max-w-lg overflow-hidden rounded-sm border border-line bg-white"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Search this site"
+        className="palette w-full max-w-xl overflow-hidden rounded-md border border-line bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 border-b border-line px-4">
-          <span className="text-sm text-muted">⌕</span>
+        <div className="flex items-center gap-3 border-b border-line px-5">
+          <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-muted" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden>
+            <circle cx={7} cy={7} r={4.5} />
+            <path d="M10.5 10.5 14 14" strokeLinecap="round" />
+          </svg>
           <input
             ref={inputRef}
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            role="combobox"
+            aria-expanded="true"
+            aria-controls="palette-list"
+            aria-activedescendant={filtered[index] ? `palette-${index}` : undefined}
+            aria-label="Search sections, case studies and links"
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setIndex(0);
+            }}
             onKeyDown={(e) => {
               if (e.key === "ArrowDown") {
                 e.preventDefault();
@@ -113,40 +127,49 @@ export default function CommandPalette() {
                 e.preventDefault();
                 setIndex((i) => Math.max(i - 1, 0));
               } else if (e.key === "Enter" && filtered[index]) {
-                filtered[index].action();
+                e.preventDefault();
+                run(filtered[index]);
+              } else if (e.key === "Tab") {
+                e.preventDefault(); // the input is the dialog's only tab stop
               }
             }}
             placeholder="Search sections, case studies, links…"
-            className="w-full bg-transparent py-3.5 text-sm text-ink placeholder-muted outline-none"
+            className="w-full bg-transparent py-4 text-base text-ink placeholder-muted outline-none! md:text-sm"
           />
-          <kbd className="rounded-xs border border-line px-1.5 py-0.5 font-mono text-[10px] text-muted">
-            esc
-          </kbd>
+          <kbd className="rounded-xs border border-line px-1.5 py-0.5 font-mono text-[10px] text-muted">esc</kbd>
         </div>
-        <ul className="max-h-72 overflow-y-auto py-2">
-          {filtered.length === 0 && (
-            <li className="px-4 py-3 text-sm text-muted">
-              No results for “{query}”
-            </li>
-          )}
-          {filtered.map((c, i) => (
-            <li key={c.label}>
-              <button
-                onClick={c.action}
-                onMouseEnter={() => setIndex(i)}
-                className={`flex w-full items-center justify-between gap-4 px-4 py-2.5 text-left text-sm transition-colors ${
-                  i === index ? "bg-blue-wash text-blue" : "text-ink"
-                }`}
-              >
-                <span>{c.label}</span>
-                <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-muted">
-                  {c.hint}
-                </span>
-              </button>
-            </li>
+
+        <div ref={listRef} id="palette-list" role="listbox" aria-label="Results" className="max-h-[min(24rem,50vh)] overflow-y-auto p-2">
+          {groups.map((g) => (
+            <div key={g} role="group" aria-label={g}>
+              <p aria-hidden className="px-3 pb-1.5 pt-3 font-mono text-[10px] uppercase tracking-wider text-muted">
+                {g}
+              </p>
+              {filtered.map((c, i) =>
+                c.group !== g ? null : (
+                  <div
+                    key={c.label}
+                    id={`palette-${i}`}
+                    role="option"
+                    aria-selected={i === index}
+                    onClick={() => run(c)}
+                    onMouseMove={() => setIndex(i)}
+                    className="flex cursor-pointer items-baseline justify-between gap-4 rounded-sm px-3 py-2.5 text-sm text-ink aria-selected:bg-stone"
+                  >
+                    <span>{c.label}</span>
+                    {c.hint && <span className="shrink-0 text-xs text-muted max-sm:hidden">{c.hint}</span>}
+                  </div>
+                )
+              )}
+            </div>
           ))}
-        </ul>
-        <div className="border-t border-line px-4 py-2.5 font-mono text-[10px] uppercase tracking-wider text-muted">
+        </div>
+        {filtered.length === 0 && (
+          <p role="status" className="px-5 pb-6 pt-2 text-sm text-slate">
+            Nothing matches “{query}”.
+          </p>
+        )}
+        <div aria-hidden className="border-t border-line px-5 py-2.5 font-mono text-[10px] uppercase tracking-wider text-muted max-md:hidden">
           ↑↓ navigate · ↵ open · esc close
         </div>
       </div>

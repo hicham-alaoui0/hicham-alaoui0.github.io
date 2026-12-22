@@ -1,0 +1,939 @@
+{
+ "run": "20261001-220109_heldout_hybrid+rewrite_bge-m3_qwen3-4b-instruct_prompt-v1_k6.json",
+ "candidates": 30,
+ "rrfK": 60,
+ "replays": [
+  {
+   "id": "h001",
+   "question": "What buffer zones does MSCI use at Index Reviews to control migration of companies between size-segment indexes?",
+   "rewrite": "What transition buffers does MSCI employ during index reviews to mitigate the migration of constituents between size-segment indexes?",
+   "style": "lexical",
+   "answerable": true,
+   "gold": [
+    {
+     "doc": "MSCI",
+     "page": 44
+    }
+   ],
+   "facts": [
+    "2/3",
+    "1.5 times"
+   ],
+   "lists": {
+    "keyword": [
+     {
+      "doc": "MSCI",
+      "page": 44,
+      "chunk": 69,
+      "gold": true
+     },
+     {
+      "doc": "MSCI",
+      "page": 43,
+      "chunk": 68,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 139,
+      "chunk": 215,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 109,
+      "chunk": 169,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 63,
+      "chunk": 102,
+      "gold": false
+     }
+    ],
+    "meaning": [
+     {
+      "doc": "MSCI",
+      "page": 44,
+      "chunk": 69,
+      "gold": true
+     },
+     {
+      "doc": "MSCI",
+      "page": 43,
+      "chunk": 68,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 110,
+      "chunk": 170,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 35,
+      "chunk": 54,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 139,
+      "chunk": 215,
+      "gold": false
+     }
+    ],
+    "keywordRewrite": [
+     {
+      "doc": "MSCI",
+      "page": 139,
+      "chunk": 215,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 44,
+      "chunk": 69,
+      "gold": true
+     },
+     {
+      "doc": "MSCI",
+      "page": 109,
+      "chunk": 169,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 146,
+      "chunk": 227,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 35,
+      "chunk": 54,
+      "gold": false
+     }
+    ],
+    "meaningRewrite": [
+     {
+      "doc": "MSCI",
+      "page": 44,
+      "chunk": 69,
+      "gold": true
+     },
+     {
+      "doc": "MSCI",
+      "page": 43,
+      "chunk": 68,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 139,
+      "chunk": 215,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 35,
+      "chunk": 54,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 63,
+      "chunk": 102,
+      "gold": false
+     }
+    ]
+   },
+   "goldRank": {
+    "keyword": 1,
+    "meaning": 1,
+    "keywordRewrite": 2,
+    "meaningRewrite": 1
+   },
+   "tray": [
+    {
+     "doc": "MSCI",
+     "page": 44,
+     "chunk": 69,
+     "gold": true,
+     "lists": [
+      "keyword",
+      "meaning",
+      "keywordRewrite",
+      "meaningRewrite"
+     ]
+    },
+    {
+     "doc": "MSCI",
+     "page": 43,
+     "chunk": 68,
+     "gold": false,
+     "lists": [
+      "keyword",
+      "meaning",
+      "keywordRewrite",
+      "meaningRewrite"
+     ]
+    },
+    {
+     "doc": "MSCI",
+     "page": 139,
+     "chunk": 215,
+     "gold": false,
+     "lists": [
+      "keyword",
+      "meaning",
+      "keywordRewrite",
+      "meaningRewrite"
+     ]
+    },
+    {
+     "doc": "MSCI",
+     "page": 35,
+     "chunk": 54,
+     "gold": false,
+     "lists": [
+      "keyword",
+      "meaning",
+      "keywordRewrite",
+      "meaningRewrite"
+     ]
+    },
+    {
+     "doc": "MSCI",
+     "page": 109,
+     "chunk": 169,
+     "gold": false,
+     "lists": [
+      "keyword",
+      "meaning",
+      "keywordRewrite",
+      "meaningRewrite"
+     ]
+    },
+    {
+     "doc": "MSCI",
+     "page": 63,
+     "chunk": 102,
+     "gold": false,
+     "lists": [
+      "keyword",
+      "meaning",
+      "keywordRewrite",
+      "meaningRewrite"
+     ]
+    }
+   ],
+   "answer": "At Index Reviews, MSCI uses buffer zones defined as 2/3rd (lower buffer) and 1.5 times (upper buffer) the Market Size-Segment Cutoff between two size-segments to control the migration of companies between size-segment indexes [1]. For the Small Cap Indexes, a Small Cap Entry Buffer Zone is defined at 1.5 times the Market Size-Segment Cutoff for the Investable Market Index [1]. These buffer zones help manage turnover and ensure continuity during size-segment transitions [1][4].",
+   "refused": false,
+   "cited": [
+    {
+     "doc": "MSCI",
+     "page": 44
+    },
+    {
+     "doc": "MSCI",
+     "page": 35
+    }
+   ],
+   "kept": [
+    {
+     "doc": "MSCI",
+     "page": 44
+    }
+   ],
+   "correct": true,
+   "grounded": true
+  },
+  {
+   "id": "h017",
+   "question": "How much wiggle room does MSCI give a company sitting near a size boundary before it moves it to another size index?",
+   "rewrite": "What is the free float-adjusted market capitalisation threshold tolerance defined in the MSCI World Index methodology for a constituent approaching a size boundary, and how is this tolerance applied during the index review process to determine eligibility for transition between size-based index segments?",
+   "style": "paraphrase",
+   "answerable": true,
+   "gold": [
+    {
+     "doc": "MSCI",
+     "page": 44
+    }
+   ],
+   "facts": [
+    "2/3",
+    "1.5 times"
+   ],
+   "lists": {
+    "keyword": [
+     {
+      "doc": "MSCI",
+      "page": 42,
+      "chunk": 66,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 56,
+      "chunk": 91,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 30,
+      "chunk": 46,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 55,
+      "chunk": 89,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 130,
+      "chunk": 203,
+      "gold": false
+     }
+    ],
+    "meaning": [
+     {
+      "doc": "MSCI",
+      "page": 110,
+      "chunk": 171,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 44,
+      "chunk": 69,
+      "gold": true
+     },
+     {
+      "doc": "MSCI",
+      "page": 41,
+      "chunk": 64,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 43,
+      "chunk": 68,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 64,
+      "chunk": 103,
+      "gold": false
+     }
+    ],
+    "keywordRewrite": [
+     {
+      "doc": "MSCI",
+      "page": 23,
+      "chunk": 37,
+      "gold": false
+     },
+     {
+      "doc": "FTSE UK",
+      "page": 22,
+      "chunk": 1549,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 30,
+      "chunk": 45,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 44,
+      "chunk": 69,
+      "gold": true
+     },
+     {
+      "doc": "MSCI",
+      "page": 56,
+      "chunk": 92,
+      "gold": false
+     }
+    ],
+    "meaningRewrite": [
+     {
+      "doc": "MSCI",
+      "page": 97,
+      "chunk": 153,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 31,
+      "chunk": 47,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 26,
+      "chunk": 40,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 124,
+      "chunk": 194,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 100,
+      "chunk": 157,
+      "gold": false
+     }
+    ]
+   },
+   "goldRank": {
+    "keyword": 16,
+    "meaning": 2,
+    "keywordRewrite": 4,
+    "meaningRewrite": 15
+   },
+   "tray": [
+    {
+     "doc": "MSCI",
+     "page": 44,
+     "chunk": 69,
+     "gold": true,
+     "lists": [
+      "keyword",
+      "meaning",
+      "keywordRewrite",
+      "meaningRewrite"
+     ]
+    },
+    {
+     "doc": "MSCI",
+     "page": 30,
+     "chunk": 46,
+     "gold": false,
+     "lists": [
+      "keyword",
+      "keywordRewrite",
+      "meaningRewrite"
+     ]
+    },
+    {
+     "doc": "MSCI",
+     "page": 41,
+     "chunk": 64,
+     "gold": false,
+     "lists": [
+      "keyword",
+      "meaning",
+      "keywordRewrite"
+     ]
+    },
+    {
+     "doc": "MSCI",
+     "page": 30,
+     "chunk": 45,
+     "gold": false,
+     "lists": [
+      "keyword",
+      "keywordRewrite",
+      "meaningRewrite"
+     ]
+    },
+    {
+     "doc": "MSCI",
+     "page": 54,
+     "chunk": 87,
+     "gold": false,
+     "lists": [
+      "keyword",
+      "meaning",
+      "keywordRewrite"
+     ]
+    },
+    {
+     "doc": "MSCI",
+     "page": 43,
+     "chunk": 67,
+     "gold": false,
+     "lists": [
+      "keyword",
+      "meaning",
+      "keywordRewrite"
+     ]
+    }
+   ],
+   "answer": "MSCI gives a buffer zone of 2/3rd and 1.5 times the Market Size-Segment Cutoff to control migration between size-segments. For the Small Cap Index entry, a buffer zone of 1.5 times the Market Size-Segment Cutoff is defined. A company is allowed to remain in its current size-segment if its full market capitalization falls within a buffer zone below the upper boundary or above the lower boundary of its segment. The buffer zones are defined as 2/3rd and 1.5 times the Market Size-Segment Cutoff between two size-segments [1].",
+   "refused": false,
+   "cited": [
+    {
+     "doc": "MSCI",
+     "page": 44
+    }
+   ],
+   "kept": [
+    {
+     "doc": "MSCI",
+     "page": 44
+    }
+   ],
+   "correct": true,
+   "grounded": true
+  },
+  {
+   "id": "u103",
+   "question": "When is the Russell 1000 reconstituted each year?",
+   "rewrite": "What is the scheduled date for the annual reconstitution of the Russell 1000 Index, as defined in the index methodology?",
+   "style": "lexical",
+   "answerable": false,
+   "gold": [],
+   "facts": [],
+   "lists": {
+    "keyword": [
+     {
+      "doc": "FTSE EW",
+      "page": 4,
+      "chunk": 1572,
+      "gold": false
+     },
+     {
+      "doc": "STOXX",
+      "page": 88,
+      "chunk": 612,
+      "gold": false
+     },
+     {
+      "doc": "FTSE UK",
+      "page": 6,
+      "chunk": 1521,
+      "gold": false
+     },
+     {
+      "doc": "STOXX",
+      "page": 635,
+      "chunk": 1465,
+      "gold": false
+     },
+     {
+      "doc": "FTSE EW",
+      "page": 6,
+      "chunk": 1575,
+      "gold": false
+     }
+    ],
+    "meaning": [
+     {
+      "doc": "FTSE EW",
+      "page": 8,
+      "chunk": 1577,
+      "gold": false
+     },
+     {
+      "doc": "STOXX",
+      "page": 87,
+      "chunk": 611,
+      "gold": false
+     },
+     {
+      "doc": "FTSE UK",
+      "page": 26,
+      "chunk": 1557,
+      "gold": false
+     },
+     {
+      "doc": "FTSE UK",
+      "page": 6,
+      "chunk": 1521,
+      "gold": false
+     },
+     {
+      "doc": "STOXX",
+      "page": 91,
+      "chunk": 617,
+      "gold": false
+     }
+    ],
+    "keywordRewrite": [
+     {
+      "doc": "STOXX",
+      "page": 635,
+      "chunk": 1465,
+      "gold": false
+     },
+     {
+      "doc": "STOXX",
+      "page": 543,
+      "chunk": 1319,
+      "gold": false
+     },
+     {
+      "doc": "FTSE UK",
+      "page": 19,
+      "chunk": 1542,
+      "gold": false
+     },
+     {
+      "doc": "MSCI calc",
+      "page": 110,
+      "chunk": 435,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 145,
+      "chunk": 226,
+      "gold": false
+     }
+    ],
+    "meaningRewrite": [
+     {
+      "doc": "STOXX",
+      "page": 91,
+      "chunk": 617,
+      "gold": false
+     },
+     {
+      "doc": "STOXX",
+      "page": 87,
+      "chunk": 611,
+      "gold": false
+     },
+     {
+      "doc": "STOXX",
+      "page": 621,
+      "chunk": 1441,
+      "gold": false
+     },
+     {
+      "doc": "STOXX",
+      "page": 309,
+      "chunk": 951,
+      "gold": false
+     },
+     {
+      "doc": "FTSE EW",
+      "page": 6,
+      "chunk": 1575,
+      "gold": false
+     }
+    ]
+   },
+   "goldRank": {
+    "keyword": null,
+    "meaning": null,
+    "keywordRewrite": null,
+    "meaningRewrite": null
+   },
+   "tray": [
+    {
+     "doc": "FTSE EW",
+     "page": 6,
+     "chunk": 1575,
+     "gold": false,
+     "lists": [
+      "keyword",
+      "meaning",
+      "meaningRewrite"
+     ]
+    },
+    {
+     "doc": "STOXX",
+     "page": 91,
+     "chunk": 617,
+     "gold": false,
+     "lists": [
+      "meaning",
+      "keywordRewrite",
+      "meaningRewrite"
+     ]
+    },
+    {
+     "doc": "STOXX",
+     "page": 87,
+     "chunk": 611,
+     "gold": false,
+     "lists": [
+      "meaning",
+      "meaningRewrite"
+     ]
+    },
+    {
+     "doc": "STOXX",
+     "page": 635,
+     "chunk": 1465,
+     "gold": false,
+     "lists": [
+      "keyword",
+      "keywordRewrite"
+     ]
+    },
+    {
+     "doc": "FTSE UK",
+     "page": 6,
+     "chunk": 1521,
+     "gold": false,
+     "lists": [
+      "keyword",
+      "meaning"
+     ]
+    },
+    {
+     "doc": "FTSE UK",
+     "page": 19,
+     "chunk": 1542,
+     "gold": false,
+     "lists": [
+      "meaning",
+      "keywordRewrite"
+     ]
+    }
+   ],
+   "answer": "NOT_FOUND",
+   "refused": true,
+   "cited": [],
+   "kept": [],
+   "correct": true,
+   "grounded": true
+  },
+  {
+   "id": "h045",
+   "question": "What minimum ATVR applies to Morocco in the MSCI Frontier Markets Indexes?",
+   "rewrite": "What is the minimum free float-adjusted market capitalisation threshold applicable to Morocco within the MSCI Frontier Markets Indexes?",
+   "style": "lexical",
+   "answerable": true,
+   "gold": [
+    {
+     "doc": "MSCI",
+     "page": 119
+    }
+   ],
+   "facts": [
+    "2.5%"
+   ],
+   "lists": {
+    "keyword": [
+     {
+      "doc": "MSCI",
+      "page": 119,
+      "chunk": 186,
+      "gold": true
+     },
+     {
+      "doc": "MSCI",
+      "page": 67,
+      "chunk": 107,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 68,
+      "chunk": 110,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 68,
+      "chunk": 109,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 67,
+      "chunk": 108,
+      "gold": false
+     }
+    ],
+    "meaning": [
+     {
+      "doc": "MSCI",
+      "page": 67,
+      "chunk": 107,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 68,
+      "chunk": 110,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 119,
+      "chunk": 186,
+      "gold": true
+     },
+     {
+      "doc": "MSCI",
+      "page": 67,
+      "chunk": 108,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 21,
+      "chunk": 34,
+      "gold": false
+     }
+    ],
+    "keywordRewrite": [
+     {
+      "doc": "MSCI",
+      "page": 26,
+      "chunk": 40,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 69,
+      "chunk": 111,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 119,
+      "chunk": 186,
+      "gold": true
+     },
+     {
+      "doc": "MSCI",
+      "page": 67,
+      "chunk": 107,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 117,
+      "chunk": 184,
+      "gold": false
+     }
+    ],
+    "meaningRewrite": [
+     {
+      "doc": "MSCI",
+      "page": 30,
+      "chunk": 46,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 37,
+      "chunk": 57,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 151,
+      "chunk": 232,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 100,
+      "chunk": 157,
+      "gold": false
+     },
+     {
+      "doc": "MSCI",
+      "page": 102,
+      "chunk": 159,
+      "gold": false
+     }
+    ]
+   },
+   "goldRank": {
+    "keyword": 1,
+    "meaning": 3,
+    "keywordRewrite": 3,
+    "meaningRewrite": 17
+   },
+   "tray": [
+    {
+     "doc": "MSCI",
+     "page": 119,
+     "chunk": 186,
+     "gold": true,
+     "lists": [
+      "keyword",
+      "meaning",
+      "keywordRewrite",
+      "meaningRewrite"
+     ]
+    },
+    {
+     "doc": "MSCI",
+     "page": 67,
+     "chunk": 107,
+     "gold": false,
+     "lists": [
+      "keyword",
+      "meaning",
+      "keywordRewrite",
+      "meaningRewrite"
+     ]
+    },
+    {
+     "doc": "MSCI",
+     "page": 66,
+     "chunk": 106,
+     "gold": false,
+     "lists": [
+      "keyword",
+      "meaning",
+      "keywordRewrite",
+      "meaningRewrite"
+     ]
+    },
+    {
+     "doc": "MSCI",
+     "page": 182,
+     "chunk": 263,
+     "gold": false,
+     "lists": [
+      "keyword",
+      "meaning",
+      "keywordRewrite",
+      "meaningRewrite"
+     ]
+    },
+    {
+     "doc": "MSCI",
+     "page": 21,
+     "chunk": 34,
+     "gold": false,
+     "lists": [
+      "keyword",
+      "meaning",
+      "keywordRewrite",
+      "meaningRewrite"
+     ]
+    },
+    {
+     "doc": "MSCI",
+     "page": 65,
+     "chunk": 104,
+     "gold": false,
+     "lists": [
+      "keyword",
+      "meaning",
+      "keywordRewrite",
+      "meaningRewrite"
+     ]
+    }
+   ],
+   "answer": "NOT_FOUND",
+   "refused": true,
+   "cited": [],
+   "kept": [],
+   "correct": false,
+   "grounded": false
+  }
+ ]
+}

@@ -14,6 +14,11 @@ export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
+  const [shortcut, setShortcut] = useState("Ctrl K");
+
+  useEffect(() => {
+    if (/Mac|iPhone|iPad/.test(navigator.platform)) setShortcut("⌘K");
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -72,35 +77,34 @@ export default function Nav() {
         </ul>
 
         {/* right — actions */}
-        <div className="hidden items-center gap-5 md:flex">
+        <div className="flex items-center gap-5">
           <button
             onClick={openPalette}
             aria-label="Open command palette"
-            className="rounded-xs border border-line px-2 py-1 font-mono text-[11px] text-slate transition-colors hover:border-ink hover:text-ink"
+            className="hidden rounded-xs border border-line px-2 py-1 font-mono text-[11px] text-slate transition-colors hover:border-ink hover:text-ink md:block"
           >
-            ⌘K
+            {shortcut}
           </button>
           <a
             href="/CV_Hicham_Alaoui.pdf"
             target="_blank"
-            className="btn-primary"
+            className="btn-primary max-md:hidden!"
           >
             Download CV
           </a>
+          <button
+            aria-expanded={open}
+            aria-controls="site-menu"
+            onClick={() => setOpen(!open)}
+            className="py-2 text-sm text-ink lg:hidden"
+          >
+            {open ? "Close" : "Menu"}
+          </button>
         </div>
-
-        <button
-          aria-label="Menu"
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
-          className="text-sm text-ink md:hidden"
-        >
-          {open ? "Close" : "Menu"}
-        </button>
       </nav>
 
       {open && (
-        <div className="border-t border-line-2 bg-white px-6 pb-6 pt-2 md:hidden">
+        <div id="site-menu" className="border-t border-line-2 bg-white px-6 pb-6 pt-2 md:px-10 lg:hidden">
           <ul>
             {links.map((l) => (
               <li key={l.id} className="border-b border-line-2">
@@ -117,7 +121,7 @@ export default function Nav() {
           <a
             href="/CV_Hicham_Alaoui.pdf"
             target="_blank"
-            className="btn-primary mt-6"
+            className="btn-primary mt-6 md:hidden!"
           >
             Download CV
           </a>

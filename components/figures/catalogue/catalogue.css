@@ -1,0 +1,176 @@
+/* The catalogue figure (components/figures/catalogue). Scoped to .cat-wrap. */
+
+.cat-wrap {
+  --anatomy-mono: var(--font-mono);
+  /* keyword search is blue, meaning search is coral, everywhere: tray labels, lifted cards, dots, narration */
+  --cat-keyword: #1554c0;
+  --cat-meaning: #ff7759;
+  --cat-meaning-ink: #c2412b;
+  --cat-ok: #1f7a4d;
+  --cat-miss: #b42318;
+}
+
+.cat-wrap .iso-figure {
+  margin: 0;
+}
+
+.cat-wrap .iso-plate {
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+
+.cat {
+  border-radius: 6px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.cat:focus-visible {
+  outline: 1px solid var(--anatomy-muted);
+  outline-offset: 6px;
+}
+
+.cat .iso-svg {
+  overflow: visible;
+}
+
+/* the card being searched is lit */
+.cat-qcard[data-lit] .iso-edge {
+  stroke: var(--anatomy-lit);
+}
+
+.iso-face-text.cat-name {
+  font-weight: 600;
+}
+
+.iso-face-text.cat-keyword {
+  fill: var(--cat-keyword);
+}
+
+.iso-face-text.cat-meaning {
+  fill: var(--cat-meaning-ink);
+}
+
+/* a lifted card shows its search's colour along the top */
+.cat-stripe {
+  fill: transparent;
+  stroke: none;
+  transition: fill 200ms var(--anatomy-ease);
+}
+
+.cat-lift[data-on] .cat-stripe.cat-keyword {
+  fill: var(--cat-keyword);
+}
+
+.cat-lift[data-on] .cat-stripe.cat-meaning {
+  fill: var(--cat-meaning);
+}
+
+.cat-lift[data-on] .iso-top {
+  fill: var(--anatomy-face);
+}
+
+.iso-face-text.cat-card-label {
+  fill: var(--anatomy-hi);
+  font-weight: 500;
+}
+
+/* the right page */
+.iso-face-text.cat-star {
+  fill: var(--anatomy-lit);
+}
+
+.cat-lift[data-gold] .iso-edge,
+.cat-rack-card[data-gold] .iso-edge {
+  stroke: var(--anatomy-lit);
+}
+
+/* which of the four searches found a card */
+.cat-dot {
+  fill: var(--anatomy-paper);
+  stroke: var(--anatomy-faint);
+  stroke-width: 0.6;
+}
+
+.cat-dot.cat-keyword[data-on] {
+  fill: var(--cat-keyword);
+  stroke: var(--cat-keyword);
+}
+
+.cat-dot.cat-meaning[data-on] {
+  fill: var(--cat-meaning);
+  stroke: var(--cat-meaning);
+}
+
+.iso-face-text.cat-tag {
+  fill: var(--cat-ok);
+  font-weight: 600;
+}
+
+.iso-face-text.cat-tag[data-bad] {
+  fill: var(--cat-miss);
+}
+
+.cat-led {
+  fill: var(--anatomy-faint);
+  stroke: none;
+}
+
+.cat-led[data-on] {
+  fill: var(--cat-ok);
+}
+
+.iso-face-text.cat-slip-cite {
+  fill: var(--anatomy-hi);
+}
+
+.iso-face-text.cat-slip-big {
+  fill: var(--cat-miss);
+  font-weight: 600;
+}
+
+/* narration */
+.cat-total {
+  font-size: 13px;
+  color: var(--color-slate);
+}
+
+.fig-steps b.cat-keyword {
+  color: var(--cat-keyword);
+}
+
+.fig-steps b.cat-meaning {
+  color: var(--cat-meaning-ink);
+}
+
+.fig-steps b.cat-ok {
+  color: var(--cat-ok);
+}
+
+.fig-steps b.cat-miss {
+  color: var(--cat-miss);
+}
+
+.fig-steps q {
+  font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat * {
+    transition: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .cat {
+    overflow: hidden;
+  }
+
+  .iso-plate .cat .iso-svg {
+    width: 118%;
+    margin: -4% -9% -3%;
+  }
+}

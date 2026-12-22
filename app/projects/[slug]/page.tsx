@@ -10,6 +10,8 @@ import AloiReplay from "@/components/AloiReplay";
 import AloiNotes, { AloiUnderTheHood } from "@/components/AloiNotes";
 import AgentDeckDemo from "@/components/AgentDeckDemo";
 import AgentDeckNotes, { AgentDeckUnderTheHood } from "@/components/AgentDeckNotes";
+import EvalkitNotes from "@/components/EvalkitNotes";
+import RagNotes from "@/components/RagNotes";
 import { projects, profile } from "@/lib/data";
 
 /**
@@ -20,6 +22,8 @@ type Part = React.ComponentType;
 const CUSTOM: Record<string, { hero?: Part; notes?: Part; depth?: Part }> = {
   aloi: { hero: AloiReplay, notes: AloiNotes, depth: AloiUnderTheHood },
   agentdeck: { hero: AgentDeckDemo, notes: AgentDeckNotes, depth: AgentDeckUnderTheHood },
+  "llm-eval-harness": { notes: EvalkitNotes },
+  "rag-methodology-assistant": { notes: RagNotes },
 };
 
 export function generateStaticParams() {
@@ -34,9 +38,14 @@ export async function generateMetadata({
   const { slug } = await params;
   const p = projects.find((x) => x.slug === slug);
   if (!p) return {};
+  const title = `${p.title} — Hicham Alaoui`;
+  const description = p.problem;
+  const images = [{ url: `/projects/${slug}/og.png`, width: 1200, height: 630, alt: p.title }];
   return {
-    title: `${p.title} — Hicham Alaoui`,
-    description: p.problem,
+    title,
+    description,
+    openGraph: { title, description, url: `/projects/${slug}/`, siteName: "Hicham Alaoui — Portfolio", type: "article", locale: "en_US", images },
+    twitter: { card: "summary_large_image", title, description, images },
   };
 }
 
@@ -52,7 +61,7 @@ export default async function ProjectPage({
   const { hero: Hero, notes: Notes, depth: Depth } = CUSTOM[slug] ?? {};
 
   const others = projects
-    .filter((x) => x.slug && x.slug !== slug && x.featured && x.tags.some((t) => p.tags.includes(t)))
+    .filter((x) => x.slug && x.slug !== slug && x.tags.some((t) => p.tags.includes(t)))
     .slice(0, 3);
 
   return (
@@ -109,11 +118,11 @@ export default async function ProjectPage({
               {p.kpis.map((k, i) => (
                 <div
                   key={k.label}
-                  className={`p-6 md:p-7 ${i % 2 === 1 ? "border-l border-line" : ""} ${
+                  className={`p-5 md:p-7 ${i % 2 === 1 ? "border-l border-line" : ""} ${
                     i > 1 ? "border-t border-line md:border-t-0" : ""
                   } ${i === 2 ? "md:border-l" : ""}`}
                 >
-                  <p className="font-display text-3xl tracking-tight text-ink md:text-4xl">{k.value}</p>
+                  <p className="font-display text-2xl tracking-tight text-ink sm:text-3xl md:text-4xl">{k.value}</p>
                   <p className="mt-2 text-sm leading-snug text-slate">{k.label}</p>
                 </div>
               ))}

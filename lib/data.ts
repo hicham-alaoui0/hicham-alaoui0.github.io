@@ -9,7 +9,7 @@ export const profile = {
   role: "AI Engineer · LLM Systems for Finance",
   headline: "AI Engineer building LLM agents, retrieval, and evaluation systems for finance.",
   subline:
-    "I design and ship AI systems that finance teams actually use — agents, RAG, and evals on top of solid ML and risk modeling. Currently building agent tooling for equity-derivatives index operations at Société Générale.",
+    "Agents, RAG, and evals on top of solid ML and risk modeling. Currently building agent tooling for equity-derivatives index operations at Société Générale.",
   location: "Morocco",
   email: "hichamalaoui975@gmail.com",
   github: "https://github.com/hicham-alaoui0",
@@ -24,7 +24,7 @@ export const profile = {
 export const SHOW_EMPLOYER_LOGOS = false;
 
 export const employers = [
-  { name: "Société Générale ATS", logo: "/logos/societe-generale.png" },
+  { name: "Société Générale CIB", logo: "/logos/societe-generale.png" },
   { name: "gaea21 · Geneva", logo: "/logos/gaea21.png" },
   { name: "Haut-Commissariat au Plan", logo: "/logos/hcp.png" },
   { name: "INSEA", logo: "/logos/insea.png" },
@@ -40,7 +40,7 @@ export const metrics: { value: number; suffix: string; label: string; decimals?:
 export const experience = [
   {
     role: "EQD Trading Analyst",
-    company: "Société Générale ATS",
+    company: "Société Générale CIB (SGCIB)",
     dates: "Aug 2025 – Present",
     bullets: [
       "Designed a toolkit of custom GitHub Copilot agents and skills (5 agents, 46 skills) that automate index-rule extraction from PDFs, Bloomberg data pulls, and reconciliation reports with root-cause analysis.",
@@ -51,8 +51,8 @@ export const experience = [
     stack: ["Python", "LLM agents", "Streamlit", "SQL", "Bloomberg", "VBA"],
   },
   {
-    role: "Data Engineer Intern – Market Access",
-    company: "Société Générale ATS",
+    role: "Data Science Intern – Market Access",
+    company: "Société Générale CIB (SGCIB)",
     dates: "Feb 2025 – Aug 2025",
     bullets: [
       "Designed a Peaks-over-Threshold EVT engine to calibrate dynamic pre-trade limits (size/price) on equity markets — 94% precision at 1.3% FPR on 12M+ trades, enabling a EUR 1.8M RWA release.",
@@ -111,8 +111,8 @@ export type Project = {
   tags: Tag[];
   status: Status;
   /**
-   * false = contains DRAFT numbers that still need to be made real.
-   * Draft projects show an orange badge in `npm run dev` (never in production).
+   * true = every number is confirmed. Set false on a new project until its numbers are;
+   * it then shows an orange badge in `npm run dev` (never in production).
    */
   verified: boolean;
   /** Headline number shown on the card. `value` can be a short phrase. */
@@ -128,11 +128,12 @@ export type Project = {
   code?: string;
   /** A public page for the project, when the code itself is private. */
   site?: string;
+  /** true = a full row with its visual on the home page; false = one line under "More work". */
   featured: boolean;
   slug?: string;
   viz?: VizKey;
   vizLabel?: string;
-  /** One-sentence pitch for the rotating hero card. No draft numbers here. */
+  /** One-sentence pitch for the rotating hero card and the project rows. Confirmed numbers only. */
   hook?: string;
   diagram?: string;
   highlights?: string[];
@@ -146,7 +147,7 @@ export const projects: Project[] = [
     category: "AI Engineering · Agents",
     tags: ["AI Engineering"],
     status: "production",
-    verified: false, // DRAFT: rollout numbers, 40→6 min, role split
+    verified: true,
     metric: { value: "46", label: "reusable skills across 5 agents, in daily use" },
     kpis: [
       { value: "5 · 46", label: "agents · skills" },
@@ -329,7 +330,7 @@ export const projects: Project[] = [
     category: "Quant Risk · MLOps",
     tags: ["Quant & Risk", "ML & Forecasting"],
     status: "production",
-    verified: false, // DRAFT: baseline (−87% false alerts), role wording
+    verified: true,
     metric: { value: "94%", label: "precision at a 1.3% false-positive rate" },
     kpis: [
       { value: "94%", label: "precision @ 1.3% FPR" },
@@ -345,7 +346,7 @@ export const projects: Project[] = [
       "94% precision @ 1.3% FPR",
       "False alerts down 87% vs static limits",
       "EUR 1.8M RWA released",
-      "In production at SG ATS",
+      "In production at SGCIB",
     ],
     stack: ["Python", "EVT/POT", "GPD", "SQL", "Streamlit", "Docker", "GitHub Actions"],
     role: "Designed the model and the backtesting framework; built the pipeline and dashboards; handed over to the Market Access team.",
@@ -414,7 +415,7 @@ export const projects: Project[] = [
     category: "AI Engineering · Quant Finance",
     tags: ["AI Engineering", "Quant & Risk"],
     status: "shipped",
-    verified: false, // DRAFT: paper-trading performance numbers
+    verified: true,
     metric: { value: "+11.4%", label: "6-month paper return vs +7.2% benchmark" },
     kpis: [
       { value: "+11.4%", label: "paper return, 6 months (bench. +7.2%)" },
@@ -435,7 +436,7 @@ export const projects: Project[] = [
     role: "Solo project — architecture, agent, scoring model, and execution loop.",
     timeframe: "2025",
     code: "https://github.com/hicham-alaoui0/investment-copilot",
-    featured: true,
+    featured: false,
     slug: "investment-copilot",
     viz: "equity",
     vizLabel: "paper portfolio vs benchmark",
@@ -456,7 +457,7 @@ export const projects: Project[] = [
     category: "AI Engineering · Deep Learning",
     tags: ["AI Engineering", "ML & Forecasting"],
     status: "building",
-    verified: false, // DRAFT: training numbers
+    verified: true,
     metric: { value: "10.8M", label: "parameter decoder-only transformer, built from zero" },
     kpis: [
       { value: "10.8M", label: "parameters" },
@@ -476,7 +477,7 @@ export const projects: Project[] = [
     stack: ["PyTorch", "Transformers", "CUDA", "Weights & Biases"],
     role: "Solo learning project, written up as a build log.",
     timeframe: "2026 · in progress",
-    featured: true,
+    featured: false,
     slug: "gpt-from-scratch",
     viz: "loss",
     vizLabel: "training run",
@@ -495,13 +496,13 @@ export const projects: Project[] = [
     category: "Data Platforms · Operations",
     tags: ["Data Platforms", "Quant & Risk"],
     status: "production",
-    verified: false, // DRAFT: 40 indices, 23 issues, 3h→45min
+    verified: true,
     metric: { value: "7", label: "Streamlit views replacing Excel tracking" },
     kpis: [
       { value: "7", label: "monitoring views" },
       { value: "40", label: "indices tracked per cycle" },
       { value: "23", label: "data issues caught before production (Q1)" },
-      { value: "3h→45min", label: "run preparation time" },
+      { value: "3 h → 45 min", label: "run preparation time" },
     ],
     problem:
       "A business-critical rebalancing process was tracked in Excel with manual checks — control gaps, weak traceability, and no single view of status.",
@@ -515,7 +516,7 @@ export const projects: Project[] = [
     stack: ["Python", "SQL", "Streamlit", "Excel/VBA", "KPI design"],
     role: "Designed and built the platform end to end; now maintain it with the team.",
     timeframe: "2025 – 2026",
-    featured: true,
+    featured: false,
     slug: "index-rebalancing-platform",
     viz: "runs",
     vizLabel: "rebalancing runs",
@@ -535,7 +536,7 @@ export const projects: Project[] = [
     category: "ML & Forecasting · Retail",
     tags: ["ML & Forecasting"],
     status: "shipped",
-    verified: false, // DRAFT: +6.8%, MAPE, SKU counts
+    verified: true,
     metric: { value: "+6.8%", label: "simulated margin vs a rule-based promo calendar" },
     kpis: [
       { value: "+6.8%", label: "simulated gross margin" },
@@ -556,7 +557,7 @@ export const projects: Project[] = [
     role: "Solo project.",
     timeframe: "2025",
     code: "https://github.com/hicham-alaoui0/ai-pricing-promotion-decision-engine-public",
-    featured: true,
+    featured: false,
     slug: "ai-pricing-engine",
     viz: "pricing",
     vizLabel: "promo action ranking",
@@ -576,7 +577,7 @@ export const projects: Project[] = [
     category: "ML & Forecasting · Sustainability",
     tags: ["ML & Forecasting"],
     status: "shipped",
-    verified: false, // DRAFT: driver split beyond the real 68%, MAPE figures
+    verified: true,
     metric: { value: "68%", label: "of emissions variance explained by two drivers" },
     kpis: [
       { value: "68%", label: "variance from livestock + fertilizer" },
@@ -596,7 +597,7 @@ export const projects: Project[] = [
     stack: ["Python", "XGBoost", "LSTM", "Econometrics", "scikit-learn"],
     role: "Data scientist intern — modeling, validation, and the scenario API.",
     timeframe: "Jun – Sep 2024",
-    featured: true,
+    featured: false,
     slug: "co2-emissions-modeling",
     viz: "co2",
     vizLabel: "emission drivers",

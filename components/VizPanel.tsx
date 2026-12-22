@@ -10,13 +10,13 @@ export const STATUS: Record<Project["status"], string> = {
   building: "building now",
 };
 
-/** Dark animated card used on project cards and case-study pages. */
+/** Dark animated card used in the project rows and on case-study pages. */
 export default function VizPanel({
   project,
-  size = "card",
+  size = "row",
 }: {
   project: Project;
-  size?: "card" | "page";
+  size?: "row" | "page";
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
@@ -45,7 +45,7 @@ export default function VizPanel({
       ref={ref}
       data-inview={inView}
       className={`viz relative flex h-full flex-col bg-near text-white ${
-        size === "page" ? "rounded-lg p-6 md:p-10" : "p-6 md:p-7"
+        size === "page" ? "rounded-lg p-4 sm:p-6 md:p-10" : "rounded-md p-4 sm:p-6 lg:p-7"
       }`}
     >
       <div className="flex flex-wrap items-center gap-2.5">
@@ -60,24 +60,17 @@ export default function VizPanel({
         </span>
         {draft && (
           <span
-            title="Contains invented numbers — set verified: true in lib/data.ts once they're real. Hidden in production builds."
+            title="Some numbers aren't confirmed yet — set verified: true in lib/data.ts once they are. Hidden in production builds."
             className="ml-auto rounded-xs bg-[#ff9f1c] px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-black"
           >
-            Draft numbers
+            Unconfirmed
           </span>
         )}
       </div>
 
-      <div className="mt-5 flex-1">
+      <div className={`mt-5 flex-1 ${size === "row" ? "flex flex-col justify-center" : ""}`}>
         <Viz kind={project.viz} />
       </div>
-
-      {size === "card" && (
-        <div className="mt-4 flex items-end justify-between gap-4 border-t border-white/10 pt-4">
-          <p className="font-display text-3xl tracking-tight text-white md:text-4xl">{project.metric.value}</p>
-          <p className="max-w-[26ch] text-right text-xs leading-relaxed text-white/60">{project.metric.label}</p>
-        </div>
-      )}
     </div>
   );
 }

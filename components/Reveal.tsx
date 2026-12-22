@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
+/** Fades content in on scroll. It is visible in the HTML and only hidden once JS knows it is still below the fold. */
 export default function Reveal({
   children,
   delay = 0,
@@ -12,11 +13,14 @@ export default function Reveal({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(false);
+  const [shown, setShown] = useState(true);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    setShown(false);
     const obs = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting) {

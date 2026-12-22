@@ -16,25 +16,37 @@ const CORAL_SOFT = "#ffad9b";
 const DIM = "rgba(255,255,255,0.22)";
 const TXT = "rgba(255,255,255,0.55)";
 
-function Label({ x, y, children, anchor = "start", fill = TXT }: {
+function Label({ x, y, children, anchor = "start", fill = TXT, className = "" }: {
   x: number;
   y: number;
   children: React.ReactNode;
   anchor?: "start" | "middle" | "end";
   fill?: string;
+  className?: string;
 }) {
   return (
-    <text x={x} y={y} textAnchor={anchor} fontFamily={mono} fontSize={10} fill={fill} letterSpacing="0.04em">
+    <text className={`viz-text ${className}`} x={x} y={y} textAnchor={anchor} fontFamily={mono} fontSize={10} fill={fill} letterSpacing="0.04em">
       {children}
     </text>
   );
 }
 
-function Frame({ label, children }: { label: string; children: React.ReactNode }) {
+/**
+ * When the drawing is small (phones, the tablet column) it is cropped to `small.w` units from `small.x`, its labels
+ * are set at `small.text` and `viz-note` labels are dropped, so it stays readable (.viz-frame in globals.css).
+ */
+function Frame({ label, small, children }: {
+  label: string;
+  small?: { x?: number; w?: number; text?: number };
+  children: React.ReactNode;
+}) {
+  const vars = { "--x": small?.x ?? 0, "--w": small?.w ?? W, "--text": `${small?.text ?? 13}px` } as React.CSSProperties;
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={label}>
-      {children}
-    </svg>
+    <div className="viz-frame">
+      <svg viewBox={`0 0 ${W} ${H}`} className="viz-svg h-auto w-full" style={vars} role="img" aria-label={label}>
+        {children}
+      </svg>
+    </div>
   );
 }
 
@@ -50,7 +62,7 @@ function AgentsViz() {
   const active: [number, number][] = [[0, 3], [0, 10], [1, 14], [2, 20], [2, 27], [3, 33], [4, 38], [4, 45]];
   const hot = new Set(active.map(([, s]) => s));
   return (
-    <Frame label="Illustration: an analyst task is routed to 5 agents, which call a subset of 46 skills.">
+    <Frame small={{ x: 138, w: 412, text: 12 }} label="Illustration: an analyst task is routed to 5 agents, which call a subset of 46 skills.">
       <Label x={20} y={22}>TASK</Label>
       <Label x={150} y={22}>5 AGENTS</Label>
       <Label x={340} y={22}>46 SKILLS</Label>
@@ -118,17 +130,17 @@ function AloiViz() {
     { text: "5.22%", y: 106, row: 3 },
   ];
   return (
-    <Frame label="From a recorded run: the two percentages in the model's answer are looked up in the yield-curve data the tool returned, and both are found.">
+    <Frame small={{ x: 158, w: 402, text: 12 }} label="From a recorded run: the two percentages in the model's answer are looked up in the yield-curve data the tool returned, and both are found.">
       <Label x={10} y={22}>ANSWER</Label>
       <Label x={168} y={22}>FIGURES</Label>
       <Label x={330} y={22}>TOOL RESULT</Label>
 
       <rect x={10} y={36} width={140} height={96} rx={6} fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.18)" />
-      <Label x={20} y={58} fill="rgba(255,255,255,0.85)">…the 10Y-2Y spread</Label>
-      <Label x={20} y={74} fill="rgba(255,255,255,0.85)">was +47 bp (10Y</Label>
-      <Label x={20} y={90} fill="rgba(255,255,255,0.85)">5.22% vs 2Y 4.75%),</Label>
-      <Label x={20} y={106} fill="rgba(255,255,255,0.85)">up from +41 bp a</Label>
-      <Label x={20} y={122} fill="rgba(255,255,255,0.85)">month earlier…</Label>
+      <Label className="viz-note" x={20} y={58} fill="rgba(255,255,255,0.85)">…the 10Y-2Y spread</Label>
+      <Label className="viz-note" x={20} y={74} fill="rgba(255,255,255,0.85)">was +47 bp (10Y</Label>
+      <Label className="viz-note" x={20} y={90} fill="rgba(255,255,255,0.85)">5.22% vs 2Y 4.75%),</Label>
+      <Label className="viz-note" x={20} y={106} fill="rgba(255,255,255,0.85)">up from +41 bp a</Label>
+      <Label className="viz-note" x={20} y={122} fill="rgba(255,255,255,0.85)">month earlier…</Label>
 
       {chips.map((c, i) => (
         <g key={c.text}>
@@ -168,7 +180,7 @@ function AloiViz() {
         </g>
       ))}
 
-      <Label x={10} y={190} fill="rgba(255,255,255,0.4)">a figure with no source is flagged, never passed on quietly</Label>
+      <Label className="viz-note" x={10} y={190} fill="rgba(255,255,255,0.4)">a figure with no source is flagged, never passed on quietly</Label>
     </Frame>
   );
 }
@@ -181,7 +193,7 @@ function IslandViz() {
   ];
   const ay = (i: number) => 46 + i * 62;
   return (
-    <Frame label="Illustration: an agent's permission request goes to the island on the PC and, sealed, to the phone. Allow from either one goes back to the agent.">
+    <Frame small={{ x: 188, w: 372, text: 11 }} label="Illustration: an agent's permission request goes to the island on the PC and, sealed, to the phone. Allow from either one goes back to the agent.">
       <Label x={10} y={22}>AGENTS</Label>
       <Label x={280} y={22} anchor="middle">ISLAND · ON THE PC</Label>
       <Label x={500} y={22} anchor="middle">PHONE</Label>
@@ -215,7 +227,7 @@ function IslandViz() {
       <Label x={150} y={148} fill={CORAL_SOFT}>allow</Label>
 
       {/* the island: a pill at the top of the screen, and the request that drops from it */}
-      <rect x={222} y={32} width={116} height={20} rx={10} fill="#000" stroke="rgba(255,255,255,0.3)" />
+      <rect x={219} y={32} width={124} height={20} rx={10} fill="#000" stroke="rgba(255,255,255,0.3)" />
       <circle cx={236} cy={42} r={4} fill={CORAL} className="glow" />
       <circle cx={248} cy={42} r={4} fill="rgba(255,255,255,0.35)" />
       <Label x={260} y={45.5} fill="rgba(255,255,255,0.85)">1 needs you</Label>
@@ -237,9 +249,9 @@ function IslandViz() {
       <Label x={404} y={100} anchor="middle" fill={TXT}>sealed</Label>
       <g className="fade-in" style={{ animationDelay: "0.8s" }}>
         <rect x={452} y={32} width={96} height={136} rx={14} fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.3)" />
-        <rect x={460} y={42} width={80} height={26} rx={7} fill="rgba(255,255,255,0.1)" />
-        <Label x={468} y={53} fill="rgba(255,255,255,0.85)">AgentDeck</Label>
-        <Label x={468} y={63.5} fill={TXT}>needs you</Label>
+        <rect x={460} y={41} width={80} height={31} rx={7} fill="rgba(255,255,255,0.1)" />
+        <Label x={468} y={53.5} fill="rgba(255,255,255,0.85)">AgentDeck</Label>
+        <Label x={468} y={66} fill={TXT}>needs you</Label>
         <circle cx={500} cy={96} r={13} fill="rgba(255,119,89,0.16)" stroke="rgba(255,119,89,0.6)" />
         <circle cx={495.5} cy={94} r={1.8} fill="#fff" />
         <circle cx={504.5} cy={94} r={1.8} fill="#fff" />
@@ -248,7 +260,7 @@ function IslandViz() {
         <rect x={488} y={152} width={24} height={3} rx={1.5} fill="rgba(255,255,255,0.3)" />
       </g>
 
-      <Label x={10} y={190} fill="rgba(255,255,255,0.4)">not running? the agent asks in its own terminal, as before</Label>
+      <Label className="viz-note" x={10} y={190} fill="rgba(255,255,255,0.4)">not running? the agent asks in its own terminal, as before</Label>
     </Frame>
   );
 }
@@ -263,7 +275,7 @@ function RagViz() {
     { p: "p.63 §9.0", s: 0.37 },
   ];
   return (
-    <Frame label="Illustration: a question retrieves five document chunks by hybrid search; the top three are cited in the answer.">
+    <Frame small={{ x: 170, w: 390, text: 11 }} label="Illustration: a question retrieves five document chunks by hybrid search; the top three are cited in the answer.">
       <Label x={10} y={24}>QUERY</Label>
       <Label x={180} y={24}>HYBRID RETRIEVAL</Label>
       <Label x={410} y={24}>ANSWER</Label>
@@ -305,7 +317,7 @@ function RagViz() {
         <Label x={422} y={108} fill="rgba(255,255,255,0.9)">at each rebal.</Label>
         <Label x={422} y={130} fill={CORAL}>[p.14] [p.15]</Label>
       </g>
-      <Label x={550} y={172} anchor="end" fill={TXT}>no evidence → “not found”</Label>
+      <Label x={550} y={190} anchor="end" fill={TXT}>no evidence → “not found”</Label>
     </Frame>
   );
 }
@@ -325,7 +337,7 @@ function EvalsViz() {
   const zero = 320;
   const scale = 9; // px per point
   return (
-    <Frame label="Seven design changes in a RAG project, as points gained or lost with their p-values; only the answer-model change is statistically significant.">
+    <Frame small={{ text: 15 }} label="Seven design changes in a RAG project, as points gained or lost with their p-values; only the answer-model change is statistically significant.">
       <Label x={10} y={22}>CHANGE</Label>
       <Label x={zero} y={22} anchor="middle">Δ POINTS</Label>
       <Label x={550} y={22} anchor="end">P</Label>

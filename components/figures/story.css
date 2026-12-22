@@ -1,0 +1,145 @@
+/* The narration panel under an anatomy figure (shared by the balance and the catalogue). */
+
+.fig-story {
+  margin-top: 14px;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 18px 20px 20px;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+.fig-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.fig-versions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  font-size: 14px;
+}
+
+.fig-versions > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.fig-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-slate);
+}
+
+.fig-chip {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  color: #fff;
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.fig-nav {
+  display: flex;
+  gap: 6px;
+}
+
+.fig-nav button {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--color-ink);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.fig-nav button:hover {
+  background: var(--color-stone);
+}
+
+.fig-nav button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.fig-steps {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.fig-steps li {
+  display: flex;
+  gap: 12px;
+  transition: opacity 350ms ease;
+}
+
+.fig-steps li[data-state="later"] {
+  opacity: 0.32;
+}
+
+.fig-num {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-slate);
+  transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease;
+}
+
+.fig-steps li[data-state="now"] .fig-num {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: #fff;
+}
+
+.fig-steps b {
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fig-steps li,
+  .fig-num {
+    transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .fig-story {
+    padding: 14px 14px 16px;
+  }
+
+  .fig-steps {
+    font-size: 14px;
+  }
+}

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { site, profile } from "@/lib/data";
 
-type Status = "idle" | "sending" | "sent" | "error";
+type Status = "idle" | "sending" | "sent" | "mailto" | "error";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -23,6 +23,7 @@ export default function ContactForm() {
         `${data.get("message")}\n\n— ${data.get("name")} (${data.get("email")})`
       );
       window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+      setStatus("mailto");
       return;
     }
 
@@ -88,15 +89,24 @@ export default function ContactForm() {
           disabled={status === "sending"}
           className="btn-primary"
         >
-          {status === "sending" ? "Sending…" : "Submit"}
+          {status === "sending" ? "Sending…" : configured ? "Send message" : "Write it in my email app"}
         </button>
         {status === "sent" && (
-          <p className="text-sm text-ink">
+          <p role="status" className="text-sm text-ink">
             Message sent — I&apos;ll get back to you shortly.
           </p>
         )}
+        {status === "mailto" && (
+          <p role="status" className="text-sm text-slate">
+            Your email app should open with the message ready to send. If it doesn&apos;t, write to{" "}
+            <a href={`mailto:${profile.email}`} className="text-ink underline underline-offset-4">
+              {profile.email}
+            </a>
+            .
+          </p>
+        )}
         {status === "error" && (
-          <p className="text-sm text-danger">
+          <p role="alert" className="text-sm text-danger">
             Send failed — email me directly at {profile.email}
           </p>
         )}

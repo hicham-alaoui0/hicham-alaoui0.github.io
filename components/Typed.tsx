@@ -9,11 +9,12 @@ export default function Typed({
   phrases: string[];
   className?: string;
 }) {
-  const [text, setText] = useState("");
+  const [text, setText] = useState(phrases[0] ?? "");
   const [i, setI] = useState(0);
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const current = phrases[i % phrases.length];
     let delay = deleting ? 28 : 55;
     if (!deleting && text === current) delay = 2200;
