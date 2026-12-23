@@ -57,7 +57,7 @@ export default function HeroShowcase({ projects }: { projects: Project[] }) {
       aria-roledescription="carousel"
       aria-label="Selected projects"
       data-paused={paused}
-      className="hero-showcase rise rise-3 flex flex-col overflow-hidden rounded-lg bg-near text-white"
+      className="dot-card hero-showcase rise rise-3 flex flex-col overflow-hidden rounded-lg bg-near text-white"
       onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
       onPointerLeave={(e) => e.pointerType === "mouse" && setHeld(false)}
       onFocus={(e) => e.target.matches(":focus-visible") && setHeld(true)}

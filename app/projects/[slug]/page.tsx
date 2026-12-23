@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
+import DotField from "@/components/DotField";
 import CommandPalette from "@/components/CommandPalette";
 import VizPanel from "@/components/VizPanel";
 import AloiReplay from "@/components/AloiReplay";
@@ -68,7 +69,8 @@ export default async function ProjectPage({
     .slice(0, 3);
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="relative isolate min-h-screen bg-white">
+      <DotField />
       <Nav />
       <CommandPalette />
       <BackToTop />
@@ -227,7 +229,8 @@ export default async function ProjectPage({
         )}
 
         {/* CTA band */}
-        <section className="bg-stone">
+        <section className="relative">
+          <div aria-hidden className="absolute inset-0 -z-20 bg-stone" />
           <div className="mx-auto max-w-[900px] px-6 py-24 text-center md:px-10">
             <h2 className="t-heading text-ink">Building something similar?</h2>
             <a href={`mailto:${profile.email}`} className="btn-primary mt-8">

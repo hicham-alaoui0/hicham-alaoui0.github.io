@@ -44,7 +44,7 @@ export default function VizPanel({
     <div
       ref={ref}
       data-inview={inView}
-      className={`viz relative flex h-full flex-col bg-near text-white ${
+      className={`dot-card viz relative flex h-full flex-col bg-near text-white ${
         size === "page" ? "rounded-lg p-4 sm:p-6 md:p-10" : "rounded-md p-4 sm:p-6 lg:p-7"
       }`}
     >

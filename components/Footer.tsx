@@ -10,8 +10,10 @@ const sections = [
 
 export default function Footer() {
   return (
-    <footer className="bg-near text-white">
-      <div className="mx-auto max-w-[1400px] px-6 py-20 md:px-10 md:py-28">
+    <footer data-field="dark" className="relative text-white">
+      <div aria-hidden className="absolute inset-0 -z-20 bg-near" />
+      <div aria-hidden data-dots="curve" className="absolute inset-x-0 bottom-0 h-[70%]" />
+      <div className="relative mx-auto max-w-[1400px] px-6 py-20 md:px-10 md:py-28">
         <div className="grid gap-16 md:grid-cols-[1.2fr_1fr] md:gap-24">
           <div>
             <p className="t-mono text-coral">Work moves fast</p>

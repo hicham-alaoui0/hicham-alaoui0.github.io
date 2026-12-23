@@ -1,10 +1,12 @@
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import DotField from "@/components/DotField";
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen flex-col bg-white">
+    <div className="relative isolate flex min-h-screen flex-col bg-white">
+      <DotField />
       <Nav />
       <main className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col items-center px-6 py-32 text-center md:px-10 md:py-40">
         <p className="t-mono text-slate">Error 404</p>

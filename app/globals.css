@@ -322,6 +322,59 @@ body {
   background-size: 22px 22px;
 }
 
+/* The dot field (components/DotField.tsx) replaces that grid where it runs */
+[data-dots="on"] .bg-grid { display: none; }
+
+/* The dotted picture of each section: it needs a mouse, like the dots themselves (same query as DotField.tsx).
+   Above the title in narrow windows, beside it from 768px; the title gives it room. */
+.dot-pic { display: none; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .dot-pic { --pic: 168px; display: block; width: var(--pic); height: var(--pic); }
+  .dot-pic-head { margin-bottom: 32px; }
+  @media (min-width: 768px) {
+    .dot-pic-head { position: absolute; top: -40px; right: 0; margin: 0; }
+    .dot-pic-title { max-width: min(48rem, calc(100% - 200px)); }
+  }
+  @media (min-width: 1024px) {
+    .dot-pic { --pic: 192px; }
+    .dot-pic-head { top: -56px; }
+    .dot-pic-title { max-width: min(48rem, calc(100% - 224px)); }
+  }
+  @media (min-width: 1200px) {
+    .dot-pic { --pic: 224px; }
+    .dot-pic-head { top: -72px; }
+    .dot-pic-title { max-width: 48rem; }
+  }
+}
+
+/* Opaque cards cover the field, so the dots around the mouse are drawn on the card itself:
+   a wide pale layer and a small coral one, both masked to --mx / --my. */
+.dot-card {
+  position: relative;
+  isolation: isolate;
+}
+.dot-card::before,
+.dot-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(circle, var(--dot, rgba(255, 255, 255, 0.3)) var(--dot-r, 1.2px), transparent calc(var(--dot-r, 1.2px) + 0.6px)) 0 0 / 12px 12px;
+  mask-image: radial-gradient(circle var(--reach, 170px) at var(--mx, 50%) var(--my, 50%), #000, transparent);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+.dot-card::after {
+  --dot: rgba(255, 119, 89, 0.45);
+  --dot-r: 2px;
+  --reach: 70px;
+}
+.card-stone.dot-card::before { --dot: rgba(23, 23, 28, 0.22); }
+.dot-card[data-lit]::before,
+.dot-card[data-lit]::after { opacity: 1; }
+
 /* Live status dot */
 .dot-live {
   position: relative;

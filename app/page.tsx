@@ -8,6 +8,7 @@ import ContactForm from "@/components/ContactForm";
 import CommandPalette from "@/components/CommandPalette";
 import BackToTop from "@/components/BackToTop";
 import HeroShowcase from "@/components/HeroShowcase";
+import DotField from "@/components/DotField";
 import EmployerLogo from "@/components/EmployerLogo";
 import {
   profile,
@@ -27,23 +28,29 @@ function SectionHeader({
   label,
   title,
   lead,
+  dots,
   invert = false,
 }: {
   n: string;
   label: string;
   title: string;
   lead?: string;
+  /** the shape drawn in dots beside the title (components/DotField.tsx) */
+  dots: string;
   invert?: boolean;
 }) {
   return (
-    <div className="max-w-3xl">
-      <p className={`t-mono ${invert ? "text-coral" : "text-slate"}`}>
-        {n} — {label}
-      </p>
-      <h2 className={`t-section mt-5 ${invert ? "text-white" : "text-ink"}`}>{title}</h2>
-      {lead && (
-        <p className={`t-lead mt-5 ${invert ? "text-white/70" : "text-slate"}`}>{lead}</p>
-      )}
+    <div className="relative">
+      <div aria-hidden data-dots={dots} className="dot-pic dot-pic-head" />
+      <div className="dot-pic-title max-w-3xl">
+        <p className={`t-mono ${invert ? "text-coral" : "text-slate"}`}>
+          {n} — {label}
+        </p>
+        <h2 className={`t-section mt-5 ${invert ? "text-white" : "text-ink"}`}>{title}</h2>
+        {lead && (
+          <p className={`t-lead mt-5 ${invert ? "text-white/70" : "text-slate"}`}>{lead}</p>
+        )}
+      </div>
     </div>
   );
 }
@@ -54,7 +61,8 @@ const heroProjects = HERO.flatMap((slug) => projects.filter((p) => p.slug === sl
 
 export default function Home() {
   return (
-    <div id="top" className="min-h-screen overflow-x-clip bg-white">
+    <div id="top" className="relative isolate min-h-screen overflow-x-clip bg-white">
+      <DotField />
       <Nav />
       <CommandPalette />
       <BackToTop />
@@ -62,6 +70,8 @@ export default function Home() {
       <main>
         {/* ── HERO ──────────────────────────────────────────── */}
         <section className="relative">
+          {/* the density behind the headline ends where the cards below begin */}
+          <div aria-hidden data-dots="curve" className="pointer-events-none absolute inset-x-0 -bottom-14 top-0" />
           <div aria-hidden className="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" />
           <div className="relative mx-auto max-w-[1200px] px-6 pb-8 pt-20 text-center md:px-10 md:pt-28">
             <p className="rise t-mono h-5 text-slate">
@@ -95,7 +105,7 @@ export default function Home() {
           <HeroShowcase projects={heroProjects} />
 
           {/* profile card */}
-          <div className="rise rise-4 card-stone flex flex-col justify-between p-6 md:p-8">
+          <div className="rise rise-4 dot-card card-stone flex flex-col justify-between p-6 md:p-8">
             <div>
               <p className="t-mono text-slate">Currently</p>
               <p className="mt-4 font-display text-2xl leading-tight tracking-tight text-ink">
@@ -156,6 +166,7 @@ export default function Home() {
           <SectionHeader
             n="01"
             label="Selected work"
+            dots="agents"
             title="AI and ML systems — shipped, in production, and in the works."
             lead="Each case study covers the problem, my role, the approach, and the measured outcome."
           />
@@ -170,6 +181,7 @@ export default function Home() {
             <SectionHeader
               n="02"
               label="Experience"
+              dots="steps"
               title="Three years turning market, risk, and survey data into tools teams rely on."
             />
             <Reveal>
@@ -217,9 +229,10 @@ export default function Home() {
         </section>
 
         {/* ── CAPABILITIES ──────────────────────────────────── */}
-        <section id="skills" className="scroll-mt-24 bg-green-wash py-24 md:py-32">
+        <section id="skills" className="relative scroll-mt-24 py-24 md:py-32">
+          <div aria-hidden className="absolute inset-0 -z-20 bg-green-wash" />
           <div className="mx-auto max-w-[1200px] px-6 md:px-10">
-            <SectionHeader n="03" label="Capabilities" title="What I work with." />
+            <SectionHeader n="03" label="Capabilities" dots="layers" title="What I work with." />
             <Reveal>
               <div className="mt-16 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
                 {Object.entries(skills).map(([group, items]) => (
@@ -270,11 +283,13 @@ export default function Home() {
         </section>
 
         {/* ── SERVICES (dark band) ──────────────────────────── */}
-        <section id="services" className="scroll-mt-24 bg-green py-24 text-white md:py-32">
+        <section id="services" data-field="dark" className="relative scroll-mt-24 py-24 text-white md:py-32">
+          <div aria-hidden className="absolute inset-0 -z-20 bg-green" />
           <div className="mx-auto max-w-[1200px] px-6 md:px-10">
             <SectionHeader
               n="04"
               label="Services"
+              dots="check"
               title="Engagements I take on."
               lead="Scoped up front, delivered with tests and docs, built so your team can run it without me."
               invert
@@ -301,7 +316,8 @@ export default function Home() {
         </section>
 
         {/* ── CONTACT ───────────────────────────────────────── */}
-        <section id="contact" className="scroll-mt-24 bg-stone py-24 md:py-32">
+        <section id="contact" className="relative scroll-mt-24 py-24 md:py-32">
+          <div aria-hidden className="absolute inset-0 -z-20 bg-stone" />
           <div className="mx-auto grid max-w-[1200px] gap-12 px-6 md:grid-cols-[0.9fr_1.1fr] md:gap-16 md:px-10">
             <div>
               <p className="t-mono text-slate">05 — Contact</p>
@@ -323,6 +339,7 @@ export default function Home() {
                   GitHub
                 </a>
               </div>
+              <div aria-hidden data-dots="message" className="dot-pic mt-14" />
             </div>
 
             <div className="rounded-md bg-white p-8 md:p-10">
